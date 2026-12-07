@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIinspiretech | Learn • Build • Grow — AI, Tech, Ideas & Innovation</title>
+  <meta name="description" content="AIinspiretech — Learn • Build • Grow. End-to-end Web Development, Mobile App Engineering, Marketing Videos, Social Profiles, Digital Transformation, and Digital Growth Services." />
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Configuration Aligned with AIinspiretech Logo Palette -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#060b19',
+            surface: '#0c1428',
+            surfaceLight: '#15203b',
+            brandCyan: '#00b4ff',
+            brandAmber: '#ff9d00',
+            brandMagenta: '#ff2a85',
+            brandViolet: '#8b5cf6',
+            brandEmerald: '#10b981',
+          },
+          animation: {
+            'blob': 'blob 9s infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'spin-slow': 'spin 24s linear infinite',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(30px, -40px) scale(1.08)' },
+              '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Utilities for Glassmorphism & Brand Gradients -->
+  <style>
+    body {
+      background-color: #060b19;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    .bg-tech-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 180, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+    }
+
+    .glass-nav {
+      background: rgba(6, 11, 25, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(12, 20, 40, 0.92), rgba(10, 17, 34, 0.78));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(0, 180, 255, 0.45);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -15px rgba(0, 180, 255, 0.16);
+    }
+
+    .ai-wordmark-gradient {
+      background: linear-gradient(135deg, #00d2ff 0%, #0080ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-rainbow-text {
+      background: linear-gradient(90deg, #00b4ff 0%, #8b5cf6 45%, #ff2a85 75%, #ff9d00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060b19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #15203b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #23335c;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brandCyan/30 selection:text-cyan-200">
+
+  <!-- Hidden SVG Defs for Shared Brand Gradients -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="ai-ring-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#ff9d00" />
+        <stop offset="35%" stop-color="#ff2a85" />
+        <stop offset="70%" stop-color="#8b5cf6" />
+        <stop offset="100%" stop-color="#00b4ff" />
+      </linearGradient>
+      <linearGradient id="ai-letter-a" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#38bdf8" />
+        <stop offset="100%" stop-color="#0077ff" />
+      </linearGradient>
+      <linearGradient id="ai-letter-i" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffbe0b" />
+        <stop offset="100%" stop-color="#fb5607" />
+      </linearGradient>
+      <linearGradient id="ai-swoosh-grad" x1="0%" y1="50%" x2="100%" y2="50%">
+        <stop offset="0%" stop-color="#00b4ff" />
+        <stop offset="55%" stop-color="#6366f1" />
+        <stop offset="100%" stop-color="#c026d3" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Hidden File Input for Custom Logo Upload -->
+  <input type="file" id="logo-file-input" accept="image/*" class="hidden" />
+
+  <!-- ==================== STICKY GLASSMORPHIC NAVIGATION ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- AIinspiretech Brand Logo + Wordmark -->
+        <a href="#" class="flex items-center gap-3.5 group">
+          <div class="brand-logo-slot relative w-12 h-12 rounded-full shrink-0 shadow-lg shadow-brandCyan/20 group-hover:scale-105 transition-transform">
+            <!-- Populated with 112767.png if found, or High-Res SVG Badge Replica -->
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight block leading-none">
+              <span class="ai-wordmark-gradient">AI</span><span class="text-white">inspiretech</span>
+            </span>
+            <span class="text-[11px] tracking-[0.18em] uppercase text-slate-300 font-semibold mt-1 block">
+              Learn <span class="text-brandCyan">•</span> Build <span class="text-brandAmber">•</span> Grow
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+          <a href="#services" class="hover:text-brandCyan transition-colors">Services</a>
+          <a href="#work" class="hover:text-brandCyan transition-colors">Case Studies</a>
+          <a href="#process" class="hover:text-brandCyan transition-colors">Process</a>
+          <a href="#contact" class="hover:text-brandCyan transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brandCyan to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-sm font-semibold shadow-lg shadow-brandCyan/25 transition-all hover:scale-[1.02] active:scale-[0.98]">
+            <span>Get a Quote</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-surface border border-white/10 text-slate-300 hover:text-white hover:border-white/20 transition">
+            <i data-lucide="menu" class="w-5 h-5" id="menu-icon-open"></i>
+            <i data-lucide="x" class="w-5 h-5 hidden" id="menu-icon-close"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-surface/95 backdrop-blur-xl border-b border-white/10 px-4 pt-3 pb-6 space-y-2">
+      <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Services</a>
+      <a href="#work" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Case Studies</a>
+      <a href="#process" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Process</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">Contact</a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-nav-link flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-brandCyan via-brandViolet to-brandMagenta text-white font-semibold shadow-lg">
+          <span>Start Your Project</span>
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden bg-tech-grid">
+    <!-- Logo-Inspired Ambient Gradient Orbs -->
+    <div class="pointer-events-none absolute top-20 left-1/4 w-72 h-72 sm:w-96 sm:h-96 bg-brandCyan/15 rounded-full blur-[130px] animate-blob"></div>
+    <div class="pointer-events-none absolute top-36 right-1/4 w-72 h-72 sm:w-96 sm:h-96 bg-brandMagenta/15 rounded-full blur-[130px] animate-blob" style="animation-delay: 2s;"></div>
+    <div class="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 w-80 h-80 bg-brandAmber/10 rounded-full blur-[130px] animate-blob" style="animation-delay: 4s;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface border border-brandCyan/30 text-xs sm:text-sm font-semibold mb-6 shadow-md">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandCyan opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-brandCyan"></span>
+            </span>
+            <span class="tracking-wider uppercase text-slate-200">
+              Learn <span class="text-brandCyan mx-1">•</span> Build <span class="text-brandAmber mx-1">•</span> Grow
+            </span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.12] mb-6">
+            Where <span class="ai-wordmark-gradient">AI</span> & <span class="brand-rainbow-text">Innovation</span> Power Your Digital Growth
+          </h1>
+
+          <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+            At <strong class="text-white"><span class="ai-wordmark-gradient">AI</span>inspiretech</strong>, we combine intelligent software engineering, high-converting marketing videos, social brand authority, and end-to-end digital transformation to help modern businesses <span class="text-white font-medium">Learn, Build, and Grow</span>.
+          </p>
+
+          <!-- Four Core Brand Pillars Strip (Matching Logo) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto lg:mx-0 mb-9">
+            <div class="flex items-center justify-center lg:justify-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-surface/90 border border-brandCyan/25">
+              <i data-lucide="brain" class="w-4 h-4 text-brandCyan shrink-0"></i>
+              <span class="text-xs sm:text-sm font-semibold text-white">AI</span>
+            </div>
+            <div class="flex items-center justify-center lg:justify-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-surface/90 border border-brandViolet/25">
+              <i data-lucide="code-2" class="w-4 h-4 text-brandViolet shrink-0"></i>
+              <span class="text-xs sm:text-sm font-semibold text-white">Tech</span>
+            </div>
+            <div class="flex items-center justify-center lg:justify-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-surface/90 border border-brandAmber/25">
+              <i data-lucide="lightbulb" class="w-4 h-4 text-brandAmber shrink-0"></i>
+              <span class="text-xs sm:text-sm font-semibold text-white">Ideas</span>
+            </div>
+            <div class="flex items-center justify-center lg:justify-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-surface/90 border border-brandEmerald/25">
+              <i data-lucide="rocket" class="w-4 h-4 text-brandEmerald shrink-0"></i>
+              <span class="text-xs sm:text-sm font-semibold text-white">Innovation</span>
+            </div>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+            <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-brandCyan via-blue-600 to-brandViolet hover:opacity-95 text-white font-semibold text-base shadow-xl shadow-brandCyan/20 transition-all hover:scale-[1.02]">
+              <span>Explore Offerings</span>
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </a>
+            <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-surface hover:bg-surfaceLight text-white border border-white/15 hover:border-brandAmber/40 font-semibold text-base transition-all">
+              <span>Start a Project</span>
+              <i data-lucide="arrow-right" class="w-5 h-5 text-brandAmber"></i>
+            </a>
+          </div>
+
+          <!-- Executive Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <div class="font-display font-bold text-2xl sm:text-3xl text-brandCyan">6+</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Core Services</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-2xl sm:text-3xl text-brandAmber">99.9%</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Cloud Reliability</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-2xl sm:text-3xl text-brandMagenta">3.4x</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Growth Impact</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Circular Brand Badge Showcase -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative mx-auto w-72 h-72 sm:w-80 sm:h-80 lg:w-[360px] lg:h-[360px] animate-float flex items-center justify-center">
+            <!-- Outer Rainbow Halo Glow -->
+            <div class="absolute inset-2 rounded-full bg-gradient-to-tr from-brandAmber via-brandMagenta to-brandCyan blur-2xl opacity-35 animate-pulse"></div>
+            
+            <!-- Rotating Subtle Orbit Ring -->
+            <div class="absolute -inset-3 rounded-full border border-dashed border-brandCyan/25 animate-spin-slow pointer-events-none"></div>
+
+            <!-- Main Circular Logo Badge Container -->
+            <div class="brand-logo-slot relative w-full h-full rounded-full overflow-hidden shadow-[0_0_60px_rgba(0,180,255,0.22)] bg-obsidian">
+              <!-- Populated with 112767.png if found, or High-Res SVG Badge Replica -->
+            </div>
+          </div>
+
+          <!-- Subtle Logo Upload / Replace Control -->
+          <div class="mt-6 flex items-center gap-3">
+            <button type="button" id="trigger-logo-upload" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface/90 hover:bg-surfaceLight border border-white/10 hover:border-brandCyan/40 text-xs text-slate-300 hover:text-white transition">
+              <i data-lucide="image-plus" class="w-3.5 h-3.5 text-brandCyan"></i>
+              <span>Upload / Replace Logo</span>
+            </button>
+            <button type="button" id="reset-logo-btn" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface/90 hover:bg-surfaceLight border border-white/10 text-xs text-slate-400 hover:text-amber-300 transition">
+              <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+              <span>Reset Badge</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES SECTION (6 CORE OFFERINGS) ==================== -->
+  <section id="services" class="py-20 lg:py-28 relative border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-brandCyan">Comprehensive Capabilities</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2 mb-4">
+          Everything You Need to Learn, Build & Grow
+        </h2>
+        <p class="text-slate-400 text-base sm:text-lg">
+          Explore our six core digital offerings—from AI-ready web & mobile engineering to high-impact marketing videos, social profiles, and business transformation.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" id="service-filters">
+        <button data-filter="all" class="service-filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-brandCyan to-blue-600 text-white shadow-lg shadow-brandCyan/20 transition-all">
+          All Offerings (6)
+        </button>
+        <button data-filter="engineering" class="service-filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-surface text-slate-300 hover:text-white border border-white/10 transition-all">
+          Engineering & Tech
+        </button>
+        <button data-filter="creative" class="service-filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-surface text-slate-300 hover:text-white border border-white/10 transition-all">
+          Creative & Growth
+        </button>
+      </div>
+
+      <!-- Services Grid (Populated via JavaScript) -->
+      <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Cards injected dynamically -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED WORK / CASE STUDIES ==================== -->
+  <section id="work" class="py-20 lg:py-28 bg-surface/40 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brandAmber">Proven Impact</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+            Featured Work & Case Studies
+          </h2>
+        </div>
+
+        <!-- Case Study Filters -->
+        <div class="flex flex-wrap gap-2" id="work-filters">
+          <button data-work-filter="all" class="work-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-obsidian transition">
+            All Work
+          </button>
+          <button data-work-filter="web-app" class="work-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface text-slate-300 border border-white/10 hover:text-white transition">
+            Web & Apps
+          </button>
+          <button data-work-filter="media-social" class="work-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface text-slate-300 border border-white/10 hover:text-white transition">
+            Video & Social
+          </button>
+          <button data-work-filter="transformation" class="work-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface text-slate-300 border border-white/10 hover:text-white transition">
+            Transformation
+          </button>
+        </div>
+      </div>
+
+      <!-- Case Studies Grid -->
+      <div id="work-grid" class="grid md:grid-cols-2 gap-8">
+        
+        <!-- Project 1: E-Commerce Web Platform -->
+        <article data-category="web-app" class="work-card glass-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative h-56 bg-gradient-to-br from-sky-950 via-obsidian to-indigo-950 p-6 flex flex-col justify-between border-b border-white/10 overflow-hidden">
+            <div class="flex items-center justify-between z-10">
+              <span class="px-3 py-1 rounded-full bg-brandCyan/20 border border-brandCyan/30 text-cyan-300 text-xs font-semibold">
+                Web Development
+              </span>
+              <span class="text-xs font-mono text-slate-400">Next.js • AI Search • Stripe</span>
+            </div>
+            <!-- Abstract Dashboard UI Mock -->
+            <div class="relative z-10 mt-4 bg-obsidian/90 border border-white/10 rounded-xl p-4 shadow-xl transform translate-y-2">
+              <div class="flex items-center justify-between mb-3">
+                <div class="h-2.5 w-24 bg-brandCyan/70 rounded"></div>
+                <div class="h-2.5 w-12 bg-brandAmber/80 rounded"></div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="h-12 rounded-lg bg-white/5 border border-white/5 p-2">
+                  <div class="h-1.5 w-8 bg-slate-500 rounded mb-1.5"></div>
+                  <div class="h-2.5 w-14 bg-brandCyan rounded"></div>
+                </div>
+                <div class="h-12 rounded-lg bg-white/5 border border-white/5 p-2">
+                  <div class="h-1.5 w-8 bg-slate-500 rounded mb-1.5"></div>
+                  <div class="h-2.5 w-14 bg-brandViolet rounded"></div>
+                </div>
+                <div class="h-12 rounded-lg bg-white/5 border border-white/5 p-2">
+                  <div class="h-1.5 w-8 bg-slate-500 rounded mb-1.5"></div>
+                  <div class="h-2.5 w-14 bg-brandEmerald rounded"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xl text-white mb-2">NexaCart AI-Powered Commerce Platform</h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                Engineered a sub-second storefront with smart product recommendations, automated inventory sync, and real-time analytics.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+              <div>
+                <span class="text-lg font-display font-bold text-brandCyan">+142%</span>
+                <span class="text-xs text-slate-400 ml-1">Conversion Lift</span>
+              </div>
+              <span class="text-xs font-medium text-slate-300 bg-white/5 px-3 py-1 rounded-lg">0.6s Load Time</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Cross-Platform Mobile App -->
+        <article data-category="web-app" class="work-card glass-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative h-56 bg-gradient-to-br from-amber-950/60 via-obsidian to-purple-950 p-6 flex flex-col justify-between border-b border-white/10 overflow-hidden">
+            <div class="flex items-center justify-between z-10">
+              <span class="px-3 py-1 rounded-full bg-brandAmber/20 border border-brandAmber/30 text-amber-300 text-xs font-semibold">
+                App Development
+              </span>
+              <span class="text-xs font-mono text-slate-400">iOS • Android • Cloud Sync</span>
+            </div>
+            <!-- Simulated Mobile Frame -->
+            <div class="relative z-10 mx-auto w-56 bg-obsidian/95 border border-white/15 rounded-t-2xl p-3.5 shadow-2xl transform translate-y-3">
+              <div class="w-10 h-1 bg-slate-700 rounded-full mx-auto mb-3"></div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-[10px] text-slate-400">Active Growth</span>
+                <span class="text-[10px] text-brandEmerald font-semibold">+24.8%</span>
+              </div>
+              <div class="text-base font-display font-bold text-white mb-2">$48,920.00</div>
+              <div class="h-6 w-full rounded bg-gradient-to-r from-brandAmber/30 via-brandMagenta/30 to-brandCyan/30 border border-brandAmber/25"></div>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xl text-white mb-2">PulsePay Cross-Platform Mobile App</h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                Designed and launched native-feel iOS and Android apps with instant digital payments, AI spending insights, and biometric security.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+              <div>
+                <span class="text-lg font-display font-bold text-brandAmber">4.9 ★</span>
+                <span class="text-xs text-slate-400 ml-1">App Store Rating</span>
+              </div>
+              <span class="text-xs font-medium text-slate-300 bg-white/5 px-3 py-1 rounded-lg">120K+ Active Users</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Viral Brand Launch Video & Social Campaign -->
+        <article data-category="media-social" class="work-card glass-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative h-56 bg-gradient-to-br from-pink-950/70 via-obsidian to-violet-950 p-6 flex flex-col justify-between border-b border-white/10 overflow-hidden">
+            <div class="flex items-center justify-between z-10">
+              <span class="px-3 py-1 rounded-full bg-brandMagenta/20 border border-brandMagenta/30 text-pink-300 text-xs font-semibold">
+                Marketing Videos & Social
+              </span>
+              <span class="text-xs font-mono text-slate-400">4K Motion • Reels • Brand Kit</span>
+            </div>
+            <!-- Simulated Video Timeline / Player Preview -->
+            <div class="relative z-10 my-auto mx-auto w-full max-w-xs bg-obsidian/90 border border-white/10 rounded-xl p-4 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-brandAmber via-brandMagenta to-brandViolet flex items-center justify-center shrink-0 shadow-lg">
+                <i data-lucide="play" class="w-5 h-5 text-white fill-white ml-0.5"></i>
+              </div>
+              <div class="flex-1">
+                <div class="text-xs font-semibold text-white mb-1.5">Brand_Launch_Promo_4K.mp4</div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-brandAmber via-brandMagenta to-brandCyan w-3/4 h-full"></div>
+                </div>
+                <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                  <span>00:45</span>
+                  <span>60 FPS • Dolby</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xl text-white mb-2">AeroFit Product Video & Social Brand Launch</h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                Produced a 60-second motion explainer, 15 high-retention Reels/Shorts, and unified social media profiles across LinkedIn, Instagram, and YouTube.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+              <div>
+                <span class="text-lg font-display font-bold text-brandMagenta">2.8M+</span>
+                <span class="text-xs text-slate-400 ml-1">Organic Views</span>
+              </div>
+              <span class="text-xs font-medium text-slate-300 bg-white/5 px-3 py-1 rounded-lg">4.2x Ad ROAS</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Enterprise Cloud & Workflow Automation -->
+        <article data-category="transformation" class="work-card glass-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative h-56 bg-gradient-to-br from-emerald-950/60 via-obsidian to-sky-950 p-6 flex flex-col justify-between border-b border-white/10 overflow-hidden">
+            <div class="flex items-center justify-between z-10">
+              <span class="px-3 py-1 rounded-full bg-brandEmerald/20 border border-brandEmerald/30 text-emerald-300 text-xs font-semibold">
+                Digital Transformation
+              </span>
+              <span class="text-xs font-mono text-slate-400">Cloud • AI Agents • Automation</span>
+            </div>
+            <!-- Simulated Automation Nodes -->
+            <div class="relative z-10 my-auto flex items-center justify-center gap-3">
+              <div class="px-3 py-2 rounded-lg bg-obsidian border border-white/15 text-xs text-slate-300 flex items-center gap-1.5">
+                <i data-lucide="database" class="w-3.5 h-3.5 text-brandAmber"></i> Legacy Ops
+              </div>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-brandCyan"></i>
+              <div class="px-3 py-2 rounded-lg bg-brandCyan/20 border border-brandCyan/40 text-xs text-cyan-200 font-semibold flex items-center gap-1.5">
+                <i data-lucide="cpu" class="w-3.5 h-3.5 text-brandCyan"></i> AI Workflow
+              </div>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-brandEmerald"></i>
+              <div class="px-3 py-2 rounded-lg bg-obsidian border border-white/15 text-xs text-slate-300 flex items-center gap-1.5">
+                <i data-lucide="cloud" class="w-3.5 h-3.5 text-brandEmerald"></i> Cloud BI
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xl text-white mb-2">LogiCore AI & Cloud Modernization</h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                Transformed legacy manual operations into an automated cloud ecosystem with AI document processing, CRM pipelines, and live executive dashboards.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+              <div>
+                <span class="text-lg font-display font-bold text-brandEmerald">-68%</span>
+                <span class="text-xs text-slate-400 ml-1">Manual Ops Hours</span>
+              </div>
+              <span class="text-xs font-medium text-slate-300 bg-white/5 px-3 py-1 rounded-lg">Zero Downtime</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4-STEP PROCESS TIMELINE ==================== -->
+  <section id="process" class="py-20 lg:py-28 border-t border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-brandViolet">Learn • Build • Grow Framework</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 mb-4">
+          How We Turn Ideas Into Scalable Reality
+        </h2>
+        <p class="text-slate-400 text-base sm:text-lg">
+          A transparent, milestone-driven methodology designed to align AI, Tech, Ideas, and Innovation around measurable business outcomes.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+        <!-- Connecting Line on Desktop -->
+        <div class="hidden lg:block absolute top-12 left-[12%] right-[12%] h-[2px] bg-gradient-to-r from-brandCyan/50 via-brandViolet/50 to-brandAmber/50"></div>
+
+        <!-- Step 1 -->
+        <div class="glass-card rounded-2xl p-6 relative">
+          <div class="w-12 h-12 rounded-xl bg-brandCyan text-obsidian font-display font-extrabold text-lg flex items-center justify-center mb-5 shadow-lg shadow-brandCyan/30 relative z-10">
+            01
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Learn & Discover</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            We study your business model, audience, and bottlenecks to formulate high-leverage AI, software, and content strategies.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="glass-card rounded-2xl p-6 relative">
+          <div class="w-12 h-12 rounded-xl bg-brandViolet text-white font-display font-extrabold text-lg flex items-center justify-center mb-5 shadow-lg shadow-brandViolet/30 relative z-10">
+            02
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Architect & Design</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Interactive UI/UX prototypes, system architecture blueprints, and video storyboards approved before production begins.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="glass-card rounded-2xl p-6 relative">
+          <div class="w-12 h-12 rounded-xl bg-brandMagenta text-white font-display font-extrabold text-lg flex items-center justify-center mb-5 shadow-lg shadow-brandMagenta/30 relative z-10">
+            03
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Build & Produce</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Agile web & mobile engineering, 4K marketing video production, social profile setup, and AI workflow automation.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="glass-card rounded-2xl p-6 relative">
+          <div class="w-12 h-12 rounded-xl bg-brandAmber text-obsidian font-display font-extrabold text-lg flex items-center justify-center mb-5 shadow-lg shadow-brandAmber/30 relative z-10">
+            04
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Launch & Grow</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Seamless cloud deployment, SEO & analytics instrumentation, and continuous growth optimization to scale your brand.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE PROJECT QUOTE & CONTACT SECTION ==================== -->
+  <section id="contact" class="py-20 lg:py-28 bg-surface/50 border-t border-white/5 relative overflow-hidden">
+    <div class="pointer-events-none absolute -right-24 bottom-0 w-96 h-96 bg-brandCyan/15 rounded-full blur-[130px]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left Info Column -->
+        <div class="lg:col-span-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-brandCyan">Start a Conversation</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 mb-4">
+            Partner With <span class="ai-wordmark-gradient">AI</span>inspiretech
+          </h2>
+          <p class="text-slate-300 text-base leading-relaxed mb-8">
+            Select the services you need in the interactive estimator to configure your project scope. We’ll reply within 24 hours with a tailored roadmap.
+          </p>
+
+          <!-- Direct Contact Details -->
+          <div class="space-y-4 mb-8">
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-obsidian/80 border border-white/10">
+              <div class="p-3 rounded-lg bg-brandCyan/15 text-brandCyan">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400">Direct Email</div>
+                <div class="text-sm font-semibold text-white">hello@aiinspiretech.com</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-obsidian/80 border border-white/10">
+              <div class="p-3 rounded-lg bg-brandAmber/15 text-brandAmber">
+                <i data-lucide="globe" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400">Global Delivery</div>
+                <div class="text-sm font-semibold text-white">Learn • Build • Grow — Worldwide</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Scope Summary Box -->
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-sky-950/60 via-surface to-purple-950/50 border border-brandCyan/30">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brandCyan">Live Scope Summary</span>
+              <span id="selected-count-badge" class="px-2.5 py-0.5 rounded-full bg-brandCyan/20 text-cyan-200 text-xs font-semibold">1 Selected</span>
+            </div>
+            <p id="scope-summary-text" class="text-sm text-slate-300">
+              Web Development selected • Estimated kickoff within 3–5 business days.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Interactive Quote Builder Form -->
+        <div class="lg:col-span-7">
+          <div class="glass-card rounded-2xl p-6 sm:p-8 lg:p-10 shadow-2xl">
+            <form id="quote-form" class="space-y-6">
+              
+              <!-- Step A: Multi-Select Service Pills -->
+              <div>
+                <label class="block text-sm font-semibold text-white mb-3">
+                  1. Which offerings do you need? <span class="text-slate-400 font-normal">(Select one or more)</span>
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="quote-service-pills">
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="services" value="Web Development" class="peer sr-only" checked>
+                    <div class="p-3.5 rounded-xl bg-obsidian/80 border border-white/10 peer-checked:border-brandCyan peer-checked:bg-brandCyan/15 text-slate-300 peer-checked:text-white flex items-center gap-3 transition-all">
+                      <i data-lucide="globe" class="w-4 h-4 text-brandCyan shrink-0"></i>
+                      <span class="text-sm font-medium">Web Development</span>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="services" value="App Development" class="peer sr-only">
+                    <div class="p-3.5 rounded-xl bg-obsidian/80 border border-white/10 peer-checked:border-brandViolet peer-checked:bg-brandViolet/15 text-slate-300 peer-checked:text-white flex items-center gap-3 transition-all">
+                      <i data-lucide="smartphone" class="w-4 h-4 text-brandViolet shrink-0"></i>
+                      <span class="text-sm font-medium">App Development</span>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="services" value="Marketing Videos" class="peer sr-only">
+                    <div class="p-3.5 rounded-xl bg-obsidian/80 border border-white/10 peer-checked:border-brandMagenta peer-checked:bg-brandMagenta/15 text-slate-300 peer-checked:text-white flex items-center gap-3 transition-all">
+                      <i data-lucide="clapperboard" class="w-4 h-4 text-brandMagenta shrink-0"></i>
+                      <span class="text-sm font-medium">Marketing Videos</span>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="services" value="Social Profiles & Branding" class="peer sr-only">
+                    <div class="p-3.5 rounded-xl bg-obsidian/80 border border-white/10 peer-checked:border-pink-500 peer-checked:bg-pink-500/15 text-slate-300 peer-checked:text-white flex items-center gap-3 transition-all">
+                      <i data-lucide="share-2" class="w-4 h-4 text-pink-400 shrink-0"></i>
+                      <span class="text-sm font-medium">Social Profiles & Branding</span>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="services" value="Digital Transformation" class="peer sr-only">
+                    <div class="p-3.5 rounded-xl bg-obsidian/80 border border-white/10 peer-checked:border-brandEmerald peer-checked:bg-brandEmerald/15 text-slate-300 peer-checked:text-white flex items-center gap-3 transition-all">
+                      <i data-lucide="workflow" class="w-4 h-4 text-brandEmerald shrink-0"></i>
+                      <span class="text-sm font-medium">Digital Transformation</span>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="services" value="End-to-End Digital Services" class="peer sr-only">
+                    <div class="p-3.5 rounded-xl bg-obsidian/80 border border-white/10 peer-checked:border-brandAmber peer-checked:bg-brandAmber/15 text-slate-300 peer-checked:text-white flex items-center gap-3 transition-all">
+                      <i data-lucide="trending-up" class="w-4 h-4 text-brandAmber shrink-0"></i>
+                      <span class="text-sm font-medium">End-to-End Digital Services</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Step B: Timeline Selector -->
+              <div>
+                <label class="block text-sm font-semibold text-white mb-3">
+                  2. Target Timeline
+                </label>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="timeline" value="Urgent (2–4 Weeks)" class="peer sr-only">
+                    <div class="text-center py-2.5 px-3 rounded-xl bg-obsidian/80 border border-white/10 peer-checked:border-brandCyan peer-checked:bg-brandCyan/15 text-xs sm:text-sm font-medium text-slate-300 peer-checked:text-white transition">
+                      2–4 Weeks
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="timeline" value="Standard (1–2 Months)" class="peer sr-only" checked>
+                    <div class="text-center py-2.5 px-3 rounded-xl bg-obsidian/80 border border-white/10 peer-checked:border-brandCyan peer-checked:bg-brandCyan/15 text-xs sm:text-sm font-medium text-slate-300 peer-checked:text-white transition">
+                      1–2 Months
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="timeline" value="Ongoing / Retainer" class="peer sr-only">
+                    <div class="text-center py-2.5 px-3 rounded-xl bg-obsidian/80 border border-white/10 peer-checked:border-brandCyan peer-checked:bg-brandCyan/15 text-xs sm:text-sm font-medium text-slate-300 peer-checked:text-white transition">
+                      Ongoing Growth
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Step C: Contact Info -->
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="client-name" class="block text-sm font-medium text-slate-300 mb-1.5">Your Name *</label>
+                  <input type="text" id="client-name" required placeholder="Alex Morgan" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brandCyan transition">
+                </div>
+                <div>
+                  <label for="client-email" class="block text-sm font-medium text-slate-300 mb-1.5">Work Email *</label>
+                  <input type="email" id="client-email" required placeholder="alex@company.com" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brandCyan transition">
+                </div>
+              </div>
+
+              <div>
+                <label for="project-brief" class="block text-sm font-medium text-slate-300 mb-1.5">Project Goals & Brief *</label>
+                <textarea id="project-brief" rows="3" required placeholder="Tell AIinspiretech about your website, mobile app, marketing video, social profiles, or digital transformation goals..." class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brandCyan transition"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-brandCyan via-brandViolet to-brandMagenta hover:opacity-95 text-white font-semibold text-base shadow-xl shadow-brandCyan/20 flex items-center justify-center gap-2 transition-all hover:scale-[1.01] active:scale-[0.99]">
+                <span>Request Custom Proposal</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+
+            <!-- Instant Submission Confirmation Panel -->
+            <div id="quote-confirmation" class="hidden text-center py-8 space-y-4">
+              <div class="w-16 h-16 rounded-2xl bg-brandEmerald/15 border border-brandEmerald/30 text-brandEmerald flex items-center justify-center mx-auto">
+                <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-white">Proposal Request Received!</h3>
+              <p id="confirmation-details" class="text-slate-300 text-sm max-w-md mx-auto leading-relaxed">
+                Thank you! AIinspiretech has logged your inquiry and will reach out within 24 hours.
+              </p>
+              <div class="pt-4">
+                <button id="reset-quote-btn" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm font-medium transition">
+                  Configure Another Project
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-obsidian border-t border-white/10 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Brand Column -->
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3.5 mb-4">
+            <div class="brand-logo-slot w-12 h-12 rounded-full shrink-0 shadow-md"></div>
+            <div>
+              <span class="font-display font-extrabold text-xl tracking-tight block leading-none">
+                <span class="ai-wordmark-gradient">AI</span><span class="text-white">inspiretech</span>
+              </span>
+              <span class="text-xs tracking-widest uppercase text-slate-400 font-semibold mt-1 block">
+                Learn • Build • Grow
+              </span>
+            </div>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed max-w-sm mb-4">
+            Empowering businesses through AI, Tech, Ideas, and Innovation—delivering web & mobile applications, marketing videos, social brand management, and digital transformation.
+          </p>
+          <p class="text-xs text-slate-400 mb-6 flex items-center gap-2">
+            <i data-lucide="mail" class="w-3.5 h-3.5 text-brandCyan"></i>
+            <a href="mailto:hello@aiinspiretech.com" class="hover:text-white transition">hello@aiinspiretech.com</a>
+          </p>
+          <!-- Social Links -->
+          <div class="flex items-center gap-3">
+            <a href="#contact" aria-label="LinkedIn" class="p-2.5 rounded-xl bg-surface border border-white/10 text-slate-400 hover:text-brandCyan hover:border-brandCyan/50 transition">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+            </a>
+            <a href="#contact" aria-label="GitHub" class="p-2.5 rounded-xl bg-surface border border-white/10 text-slate-400 hover:text-white hover:border-brandViolet/50 transition">
+              <i data-lucide="github" class="w-4 h-4"></i>
+            </a>
+            <a href="#contact" aria-label="Instagram" class="p-2.5 rounded-xl bg-surface border border-white/10 text-slate-400 hover:text-brandMagenta hover:border-brandMagenta/50 transition">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#contact" aria-label="YouTube" class="p-2.5 rounded-xl bg-surface border border-white/10 text-slate-400 hover:text-brandAmber hover:border-brandAmber/50 transition">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Services Quick Links -->
+        <div class="md:col-span-4">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Core Offerings</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="#services" class="hover:text-brandCyan transition">Web Development</a></li>
+            <li><a href="#services" class="hover:text-brandCyan transition">App Development</a></li>
+            <li><a href="#services" class="hover:text-brandCyan transition">Marketing Videos</a></li>
+            <li><a href="#services" class="hover:text-brandCyan transition">Social Profiles & Brand Management</a></li>
+            <li><a href="#services" class="hover:text-brandCyan transition">Digital Transformation</a></li>
+            <li><a href="#services" class="hover:text-brandCyan transition">End-to-End Digital Services</a></li>
+          </ul>
+        </div>
+
+        <!-- Studio Links -->
+        <div class="md:col-span-3">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Four Pillars</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brandCyan"></span> AI Solutions</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brandViolet"></span> Modern Tech</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brandAmber"></span> Creative Ideas</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brandEmerald"></span> Scalable Innovation</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© <span id="current-year"></span> <strong class="text-slate-300">AIinspiretech</strong>. All rights reserved. Learn • Build • Grow.</p>
+        <p>hello@aiinspiretech.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SERVICE DELIVERABLES MODAL ==================== -->
+  <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl bg-surface border border-white/15 rounded-2xl shadow-2xl overflow-hidden">
+      
+      <!-- Modal Top Header -->
+      <div class="p-6 sm:p-7 border-b border-white/10 flex items-start justify-between gap-4 bg-gradient-to-r from-sky-950/60 via-surface to-purple-950/50">
+        <div class="flex items-center gap-4">
+          <div id="modal-icon-box" class="w-12 h-12 rounded-xl bg-brandCyan/20 text-brandCyan flex items-center justify-center shrink-0">
+            <i data-lucide="layers" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span id="modal-category-badge" class="text-xs font-bold uppercase tracking-wider text-brandCyan">Engineering & Tech</span>
+            <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-white mt-0.5">Service Title</h3>
+          </div>
+        </div>
+        <button id="close-modal-btn" aria-label="Close modal" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 sm:p-7 space-y-6 max-h-[75vh] overflow-y-auto">
+        <p id="modal-description" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+
+        <!-- Timeline & Focus Strip -->
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-obsidian/80 border border-white/10">
+            <div class="text-xs text-slate-400 mb-1">Typical Delivery Timeline</div>
+            <div id="modal-timeline" class="text-sm font-semibold text-brandEmerald flex items-center gap-1.5">
+              <i data-lucide="clock" class="w-4 h-4"></i> 2 – 6 Weeks
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-obsidian/80 border border-white/10">
+            <div class="text-xs text-slate-400 mb-1">Primary Outcome</div>
+            <div id="modal-outcome" class="text-sm font-semibold text-brandCyan">High-Conversion Digital Asset</div>
+          </div>
+        </div>
+
+        <!-- Key Deliverables List -->
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-3">Included Deliverables</h4>
+          <ul id="modal-deliverables" class="space-y-2.5 text-sm text-slate-300"></ul>
+        </div>
+
+        <!-- Tech & Tools Tags -->
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-3">Stack, Tools & Platforms</h4>
+          <div id="modal-tools" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer CTA -->
+      <div class="p-5 sm:px-7 bg-obsidian/90 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span class="text-xs text-slate-400">Need a tailored scope from AIinspiretech?</span>
+        <button id="modal-select-quote-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-brandCyan to-blue-600 hover:opacity-95 text-white text-sm font-semibold shadow-lg transition flex items-center justify-center gap-2">
+          <span>Add to Quote & Inquire</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    // High-Resolution Custom SVG Replica of the Circular AIinspiretech Logo Badge
+    const CUSTOM_LOGO_SVG = `
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block select-none" role="img" aria-label="AIinspiretech Circular Logo">
+        <!-- Dark Navy Circular Background -->
+        <circle cx="200" cy="200" r="192" fill="#060b19" />
+        <!-- Outer Rainbow Gradient Ring -->
+        <circle cx="200" cy="200" r="186" fill="none" stroke="url(#ai-ring-grad)" stroke-width="11" />
+
+        <!-- Stylized Blue 'A' -->
+        <path d="M 118 175 L 166 78 L 196 78 L 228 175 L 201 175 L 181 108 L 146 175 Z" fill="url(#ai-letter-a)" />
+        <polygon points="166,78 196,78 183,108 153,108" fill="#38bdf8" opacity="0.85" />
+
+        <!-- Stylized Orange-Yellow 'i' -->
+        <circle cx="238" cy="69" r="14" fill="#ffbe0b" />
+        <rect x="225" y="92" width="26" height="83" rx="6" fill="url(#ai-letter-i)" />
+
+        <!-- Floating Digital Pixel Squares Top-Right of 'i' -->
+        <rect x="264" y="75" width="11" height="11" rx="2" fill="#00b4ff" />
+        <rect x="282" y="60" width="10" height="10" rx="2" fill="#38bdf8" />
+        <rect x="284" y="84" width="12" height="12" rx="2" fill="#c026d3" />
+        <rect x="266" y="96" width="8" height="8" rx="1.5" fill="#3b82f6" />
+
+        <!-- Curved Blue-to-Purple Orbital Swoosh Ring -->
+        <path d="M 108 148 C 94 176, 175 168, 252 135 C 288 120, 294 102, 266 96 C 284 106, 268 120, 232 133 C 165 157, 108 164, 114 142 Z" fill="url(#ai-swoosh-grad)" />
+
+        <!-- Brand Wordmark: AIinspiretech -->
+        <text x="200" y="226" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-weight="800" font-size="37" letter-spacing="-0.5">
+          <tspan fill="#00b4ff">AI</tspan><tspan fill="#ffffff">inspiretech</tspan>
+        </text>
+
+        <!-- Tagline: Learn • Build • Grow -->
+        <text x="200" y="258" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="16" letter-spacing="3.2" fill="#e2e8f0">
+          Learn  •  Build  •  Grow
+        </text>
+
+        <!-- Four Bottom Pillars (AI | Tech | Ideas | Innovation) -->
+        <g transform="translate(0, 8)">
+          <!-- Pillar 1: AI (Brain Icon) -->
+          <g transform="translate(96, 286)">
+            <path d="M -3 -10 C -10 -10, -13 -4, -11 2 C -14 5, -12 12, -5 12 L -2 12 L -2 -10 Z M 3 -10 C 10 -10, 13 -4, 11 2 C 14 5, 12 12, 5 12 L 2 12 L 2 -10 Z" fill="none" stroke="#00b4ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="0" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="12" fill="#f8fafc">AI</text>
+          </g>
+
+          <line x1="131" y1="274" x2="131" y2="318" stroke="#334155" stroke-width="1.5" />
+
+          <!-- Pillar 2: Tech (Code Icon) -->
+          <g transform="translate(166, 286)">
+            <polyline points="-7,-6 -14,1 -7,8" fill="none" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="7,-6 14,1 7,8" fill="none" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="3" y1="-8" x2="-3" y2="10" stroke="#a855f7" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="0" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="12" fill="#f8fafc">Tech</text>
+          </g>
+
+          <line x1="200" y1="274" x2="200" y2="318" stroke="#334155" stroke-width="1.5" />
+
+          <!-- Pillar 3: Ideas (Lightbulb Icon) -->
+          <g transform="translate(234, 286)">
+            <path d="M -6 4 C -9 1, -9 -6, -4 -9 C 1 -12, 7 -9, 8 -4 C 9 0, 7 3, 5 5 L 4 9 L -4 9 Z" fill="none" stroke="#ffbe0b" stroke-width="2.2" stroke-linejoin="round"/>
+            <line x1="-3" y1="12" x2="3" y2="12" stroke="#ffbe0b" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="0" y1="-15" x2="0" y2="-12" stroke="#ffbe0b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="-12" y1="-8" x2="-10" y2="-6" stroke="#ffbe0b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="12" y1="-8" x2="10" y2="-6" stroke="#ffbe0b" stroke-width="2" stroke-linecap="round"/>
+            <text x="0" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="12" fill="#f8fafc">Ideas</text>
+          </g>
+
+          <line x1="269" y1="274" x2="269" y2="318" stroke="#334155" stroke-width="1.5" />
+
+          <!-- Pillar 4: Innovation (Rocket Icon) -->
+          <g transform="translate(304, 286)">
+            <path d="M 8 -10 C 2 -10, -5 -5, -8 2 L -2 8 C 5 5, 10 -2, 10 -8 Z" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M -8 2 L -12 4 L -9 9 L -4 12 L -2 8" fill="none" stroke="#10b981" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="2" cy="-2" r="2" fill="#10b981"/>
+            <text x="0" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="12" fill="#f8fafc">Innovation</text>
+          </g>
+        </g>
+      </svg>
+    `;
+
+    // Render SVG Badge or Uploaded/Local Image into all .brand-logo-slot containers
+    function applyBrandLogo(imageSrc = null) {
+      const slots = document.querySelectorAll('.brand-logo-slot');
+      const resetBtn = document.getElementById('reset-logo-btn');
+
+      slots.forEach(slot => {
+        if (imageSrc) {
+          slot.innerHTML = `<img src="${imageSrc}" alt="AIinspiretech Logo" class="w-full h-full object-cover rounded-full" />`;
+        } else {
+          slot.innerHTML = CUSTOM_LOGO_SVG;
+        }
+      });
+
+      if (resetBtn) {
+        resetBtn.classList.toggle('hidden', !imageSrc || imageSrc === '112767.png');
+      }
+    }
+
+    // Automatically check if 112767.png exists in the same folder; otherwise keep the crisp SVG replica
+    function initBrandLogo() {
+      applyBrandLogo(null); // Immediate crisp SVG render
+      const probe = new Image();
+      probe.onload = () => applyBrandLogo('112767.png');
+      probe.onerror = () => applyBrandLogo(null);
+      probe.src = '112767.png';
+    }
+
+    // 1. Core Service Offerings Data Structure
+    const SERVICES_DATA = [
+      {
+        id: 'web-dev',
+        title: 'Web Development',
+        quoteValue: 'Web Development',
+        category: 'engineering',
+        categoryLabel: 'Engineering & Tech',
+        icon: 'globe',
+        accentColor: 'cyan',
+        shortDesc: 'Custom web applications, AI-integrated platforms, and high-velocity marketing websites built for speed, SEO, and conversion.',
+        fullDesc: 'AIinspiretech architects responsive, SEO-ready websites and full-stack web platforms. Every build prioritizes Core Web Vitals, modular code, AI-powered user features, and enterprise cloud security.',
+        timeline: '2 – 6 Weeks',
+        outcome: 'Sub-second speed & scalable web architecture',
+        deliverables: [
+          'Custom UI/UX Responsive Design System (Mobile, Tablet & Desktop)',
+          'Full-Stack Frontend & Backend Engineering with REST/GraphQL APIs',
+          'AI Chatbots, CMS Integration, E-Commerce & Payment Gateways',
+          'Technical SEO Setup, SSL Security & Cloud Hosting Deployment'
+        ],
+        tools: ['React', 'Next.js', 'Angular', 'Node.js', 'Tailwind CSS', 'PostgreSQL', 'Cloudflare / AWS']
+      },
+      {
+        id: 'app-dev',
+        title: 'App Development',
+        quoteValue: 'App Development',
+        category: 'engineering',
+        categoryLabel: 'Engineering & Tech',
+        icon: 'smartphone',
+        accentColor: 'violet',
+        shortDesc: 'Cross-platform and native iOS/Android mobile apps with intuitive UI/UX prototyping, AI features, and reliable cloud backends.',
+        fullDesc: 'From interactive wireframes to App Store and Google Play launch, we engineer sleek mobile apps with real-time sync, push notifications, and resilient backend APIs.',
+        timeline: '4 – 10 Weeks',
+        outcome: 'App Store & Play Store ready mobile product',
+        deliverables: [
+          'Interactive Figma UI/UX Prototypes & User Flow Architecture',
+          'Cross-Platform iOS & Android App Engineering',
+          'Secure Authentication, Push Notifications & Payment Integrations',
+          'App Store & Google Play Store Submission & Launch Support'
+        ],
+        tools: ['React Native', 'Flutter', 'Swift / Kotlin', 'Firebase', 'Node.js APIs', 'Figma']
+      },
+      {
+        id: 'marketing-videos',
+        title: 'Marketing Videos',
+        quoteValue: 'Marketing Videos',
+        category: 'creative',
+        categoryLabel: 'Creative & Growth',
+        icon: 'clapperboard',
+        accentColor: 'magenta',
+        shortDesc: 'High-impact promotional videos, product explainers, social media reels, and dynamic motion graphics that capture attention.',
+        fullDesc: 'Video drives the highest engagement online. We script, edit, and animate sharp commercial promos, SaaS product walkthroughs, and short-form vertical reels engineered to stop the scroll.',
+        timeline: '5 – 14 Days',
+        outcome: 'Higher ad ROAS & viewer retention',
+        deliverables: [
+          'Creative Concept, Hook Scripting & Visual Storyboarding',
+          'High-Conversion Product Explainers & Brand Launch Videos (4K)',
+          'Vertical Short-Form Reels & YouTube Shorts with Dynamic Captions',
+          'Custom 2D/3D Motion Graphics, Sound Design & Multi-Platform Ratios'
+        ],
+        tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Motion Graphics', 'AI Voice & SFX']
+      },
+      {
+        id: 'social-profiles',
+        title: 'Social Profiles & Brand Management',
+        quoteValue: 'Social Profiles & Branding',
+        category: 'creative',
+        categoryLabel: 'Creative & Growth',
+        icon: 'share-2',
+        accentColor: 'pink',
+        shortDesc: 'Complete social media profile setup, visual brand identity, content calendars, and audience growth across LinkedIn, Instagram & YouTube.',
+        fullDesc: 'Establish a unified authority across social channels. We optimize your profiles for discovery, craft cohesive visual brand kits, and run consistent content engines that build trust.',
+        timeline: '1 – 2 Weeks Setup + Ongoing',
+        outcome: 'Cohesive authority & organic audience growth',
+        deliverables: [
+          'End-to-End Social Profile Creation, Optimization & Bio SEO',
+          'Custom Visual Brand Kit (Banners, Avatars, Post Templates & Typography)',
+          '30-Day Content Strategy, Copywriting & Publishing Calendar',
+          'Analytics Tracking, Audience Engagement & Growth Optimization'
+        ],
+        tools: ['LinkedIn', 'Instagram', 'YouTube', 'X (Twitter)', 'Figma Brand Kits', 'Meta Business Suite']
+      },
+      {
+        id: 'digital-transformation',
+        title: 'Digital Transformation',
+        quoteValue: 'Digital Transformation',
+        category: 'engineering',
+        categoryLabel: 'Engineering & Tech',
+        icon: 'workflow',
+        accentColor: 'emerald',
+        shortDesc: 'Legacy system modernization, AI-powered workflow automation, cloud migration, and resilient data architecture.',
+        fullDesc: 'Eliminate manual bottlenecks and fragmented legacy tools. We modernize operations by connecting your CRM, ERP, databases, and AI agents into automated, cloud-native workflows.',
+        timeline: '3 – 8 Weeks',
+        outcome: 'Up to 70% reduction in manual operational overhead',
+        deliverables: [
+          'Current Infrastructure & Workflow Bottleneck Audit',
+          'Legacy Database & Application Cloud Migration (Zero Data Loss)',
+          'Automated CRM, Billing & AI-Powered Internal Pipelines',
+          'Role-Based Security, Automated Backups & Team Enablement'
+        ],
+        tools: ['AWS / Azure', 'Docker', 'n8n / Zapier / Make', 'Custom REST APIs', 'AI Agents & LLMs']
+      },
+      {
+        id: 'digital-services',
+        title: 'End-to-End Digital Services',
+        quoteValue: 'End-to-End Digital Services',
+        category: 'creative',
+        categoryLabel: 'Creative & Growth',
+        icon: 'trending-up',
+        accentColor: 'amber',
+        shortDesc: 'Technical SEO, Core Web Vitals speed optimization, AI & tech consulting, continuous maintenance, and conversion analytics.',
+        fullDesc: 'Keep your digital ecosystem performing at peak efficiency. From ranking higher on search engines to proactive uptime monitoring and strategic tech advisory, we fuel continuous growth.',
+        timeline: 'Flexible / Monthly Retainer',
+        outcome: 'Sustained search visibility & peak site reliability',
+        deliverables: [
+          'Comprehensive Technical SEO & Schema Markup Implementation',
+          'PageSpeed & Core Web Vitals Performance Tuning (95+ Score Target)',
+          'GA4, Search Console & Custom Conversion Funnel Analytics',
+          '24/7 Uptime Monitoring, Security Patching & AI Tech Consulting'
+        ],
+        tools: ['Google Analytics 4', 'Search Console', 'Ahrefs / SEMrush', 'Cloudflare', 'Lighthouse']
+      }
+    ];
+
+    const ACCENT_MAP = {
+      cyan:    { bg: 'bg-brandCyan/15',    text: 'text-brandCyan' },
+      violet:  { bg: 'bg-brandViolet/15',  text: 'text-brandViolet' },
+      magenta: { bg: 'bg-brandMagenta/15', text: 'text-brandMagenta' },
+      pink:    { bg: 'bg-pink-500/15',     text: 'text-pink-400' },
+      emerald: { bg: 'bg-brandEmerald/15', text: 'text-brandEmerald' },
+      amber:   { bg: 'bg-brandAmber/15',   text: 'text-brandAmber' }
+    };
+
+    // 2. Render Service Cards
+    function renderServices(filter = 'all') {
+      const grid = document.getElementById('services-grid');
+      if (!grid) return;
+
+      const filtered = filter === 'all' 
+        ? SERVICES_DATA 
+        : SERVICES_DATA.filter(s => s.category === filter);
+
+      grid.innerHTML = filtered.map(service => {
+        const accent = ACCENT_MAP[service.accentColor] || ACCENT_MAP.cyan;
+        return `
+          <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl ${accent.bg} ${accent.text} flex items-center justify-center transition-transform group-hover:scale-110">
+                  <i data-lucide="${service.icon}" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-medium px-3 py-1 rounded-full bg-white/5 text-slate-400 border border-white/5">
+                  ${service.categoryLabel}
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-brandCyan transition-colors">
+                ${service.title}
+              </h3>
+
+              <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                ${service.shortDesc}
+              </p>
+
+              <ul class="space-y-2 mb-6 border-t border-white/5 pt-4">
+                ${service.deliverables.slice(0, 2).map(item => `
+                  <li class="flex items-start gap-2 text-xs text-slate-300">
+                    <i data-lucide="check" class="w-4 h-4 text-brandEmerald shrink-0 mt-0.5"></i>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="pt-2">
+              <button onclick="openServiceModal('${service.id}')" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-gradient-to-r hover:from-brandCyan hover:to-blue-600 text-slate-200 hover:text-white border border-white/10 hover:border-transparent text-sm font-semibold transition-all flex items-center justify-center gap-2">
+                <span>View Deliverables</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // 3. Service Deliverables Modal Logic
+    let activeModalService = null;
+
+    function openServiceModal(serviceId) {
+      const service = SERVICES_DATA.find(s => s.id === serviceId);
+      if (!service) return;
+      activeModalService = service;
+
+      const modal = document.getElementById('service-modal');
+      const accent = ACCENT_MAP[service.accentColor] || ACCENT_MAP.cyan;
+
+      document.getElementById('modal-category-badge').textContent = service.categoryLabel;
+      document.getElementById('modal-title').textContent = service.title;
+      document.getElementById('modal-description').textContent = service.fullDesc;
+      document.getElementById('modal-timeline').innerHTML = `<i data-lucide="clock" class="w-4 h-4"></i> ${service.timeline}`;
+      document.getElementById('modal-outcome').textContent = service.outcome;
+
+      const iconBox = document.getElementById('modal-icon-box');
+      iconBox.className = `w-12 h-12 rounded-xl ${accent.bg} ${accent.text} flex items-center justify-center shrink-0`;
+      iconBox.innerHTML = `<i data-lucide="${service.icon}" class="w-6 h-6"></i>`;
+
+      document.getElementById('modal-deliverables').innerHTML = service.deliverables.map(item => `
+        <li class="flex items-start gap-3 p-3 rounded-xl bg-obsidian/60 border border-white/5">
+          <i data-lucide="check-circle-2" class="w-5 h-5 text-brandEmerald shrink-0 mt-0.5"></i>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modal-tools').innerHTML = service.tools.map(tool => `
+        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">
+          ${tool}
+        </span>
+      `).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeServiceModal() {
+      const modal = document.getElementById('service-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // 4. Quote Scope Live Updater
+    function updateScopeSummary() {
+      const checked = Array.from(document.querySelectorAll('input[name="services"]:checked')).map(el => el.value);
+      const badge = document.getElementById('selected-count-badge');
+      const summaryText = document.getElementById('scope-summary-text');
+
+      badge.textContent = `${checked.length} Selected`;
+
+      if (checked.length === 0) {
+        summaryText.textContent = 'Select at least one service on the right to configure your AIinspiretech roadmap.';
+      } else if (checked.length === 1) {
+        summaryText.textContent = `${checked[0]} selected • Estimated kickoff within 3–5 business days.`;
+      } else {
+        summaryText.textContent = `Multi-disciplinary bundle (${checked.join(', ')}) • Dedicated AIinspiretech lead assigned.`;
+      }
+    }
+
+    // 5. Initialize Interactive Listeners on DOM Load
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+
+      initBrandLogo();
+      renderServices('all');
+      lucide.createIcons();
+
+      // Custom Logo Upload & Reset Handlers
+      const fileInput = document.getElementById('logo-file-input');
+      const uploadTrigger = document.getElementById('trigger-logo-upload');
+      const resetLogoBtn = document.getElementById('reset-logo-btn');
+
+      if (uploadTrigger && fileInput) {
+        uploadTrigger.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            if (ev.target?.result) applyBrandLogo(ev.target.result);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (resetLogoBtn) {
+        resetLogoBtn.addEventListener('click', () => {
+          if (fileInput) fileInput.value = '';
+          applyBrandLogo(null);
+        });
+      }
+
+      // Mobile Menu Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        iconOpen.classList.toggle('hidden', isHidden);
+        iconClose.classList.toggle('hidden', !isHidden);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+
+      // Service Category Filter Buttons
+      document.querySelectorAll('.service-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.service-filter-btn').forEach(b => {
+            b.className = 'service-filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-surface text-slate-300 hover:text-white border border-white/10 transition-all';
+          });
+          btn.className = 'service-filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-brandCyan to-blue-600 text-white shadow-lg shadow-brandCyan/20 transition-all';
+          renderServices(btn.dataset.filter);
+        });
+      });
+
+      // Case Study Filter Buttons
+      document.querySelectorAll('.work-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.work-filter-btn').forEach(b => {
+            b.className = 'work-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface text-slate-300 border border-white/10 hover:text-white transition';
+          });
+          btn.className = 'work-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-obsidian transition';
+
+          const filter = btn.dataset.workFilter;
+          document.querySelectorAll('.work-card').forEach(card => {
+            if (filter === 'all' || card.dataset.category === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Modal Close & "Add to Quote" Listeners
+      document.getElementById('close-modal-btn').addEventListener('click', closeServiceModal);
+      document.getElementById('service-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'service-modal') closeServiceModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeServiceModal();
+      });
+
+      document.getElementById('modal-select-quote-btn').addEventListener('click', () => {
+        if (activeModalService) {
+          const checkbox = document.querySelector(`input[name="services"][value="${activeModalService.quoteValue}"]`);
+          if (checkbox) {
+            checkbox.checked = true;
+            updateScopeSummary();
+          }
+        }
+        closeServiceModal();
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Quote Form Checkbox Change Listeners
+      document.querySelectorAll('input[name="services"]').forEach(cb => {
+        cb.addEventListener('change', updateScopeSummary);
+      });
+
+      // Quote Form Submission Handler
+      const quoteForm = document.getElementById('quote-form');
+      const confirmationPanel = document.getElementById('quote-confirmation');
+      const confirmationDetails = document.getElementById('confirmation-details');
+
+      quoteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('client-name').value.trim();
+        const email = document.getElementById('client-email').value.trim();
+        const selectedServices = Array.from(document.querySelectorAll('input[name="services"]:checked')).map(el => el.value);
+        const timeline = document.querySelector('input[name="timeline"]:checked')?.value || 'Standard';
+
+        const serviceText = selectedServices.length > 0 ? selectedServices.join(', ') : 'General Consultation';
+
+        confirmationDetails.innerHTML = `
+          Thank you, <strong class="text-white">${name}</strong>! Your inquiry to <strong class="text-brandCyan">AIinspiretech</strong> for <span class="text-amber-300 font-medium">${serviceText}</span> (${timeline}) is ready. We’ve sent a confirmation to <strong class="text-white">${email}</strong> and will follow up within 24 hours.
+        `;
+
+        quoteForm.classList.add('hidden');
+        confirmationPanel.classList.remove('hidden');
+        lucide.createIcons();
+      });
+
+      document.getElementById('reset-quote-btn').addEventListener('click', () => {
+        quoteForm.reset();
+        updateScopeSummary();
+        confirmationPanel.classList.add('hidden');
+        quoteForm.classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
